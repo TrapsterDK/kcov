@@ -407,9 +407,10 @@ private:
 		{
 			int res;
 
-			/* Avoid address randomization */
-			if (!ptrace_sys::disable_aslr())
-				return false;
+			/* Avoid address randomization. This can be refused (e.g., by a
+			 * seccomp filter), and the relocation is detected at run time, so
+			 * just go on. */
+			ptrace_sys::disable_aslr();
 
 			/* And launch the process */
 			res = ptrace_sys::trace_me();
